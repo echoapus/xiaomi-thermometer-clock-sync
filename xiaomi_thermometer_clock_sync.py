@@ -368,12 +368,13 @@ def mac_address(value):
 
 
 def read_devices_file(path):
-    """Return the addresses listed in path, or [] if it does not exist."""
+    """Return the addresses listed in path (one per line), or [] if it does not exist."""
     try:
         text = path.read_text()
     except FileNotFoundError:
         return []
-    return [m.strip() for line in text.splitlines() for m in line.split("#", 1)[0].split(",") if m.strip()]
+    lines = (line.split("#", 1)[0].strip() for line in text.splitlines())
+    return [line for line in lines if line]
 
 
 def read_devices_files(paths):
